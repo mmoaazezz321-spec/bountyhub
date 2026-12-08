@@ -1,5 +1,25 @@
 # BountyHub — منصة حل المشكلات بالمكافآت + سوق المشاريع الجاهزة
 
+> ## 🚀 عايز تشغّل الموقع؟ (لأي حد حمّل المشروع)
+>
+> **المتطلبات — ثبّتها مرة واحدة بس:**
+> 1. **.NET 8 SDK** من https://dotnet.microsoft.com/download/dotnet/8.0 (اختار Windows x64 Installer)
+> 2. **Node.js** من https://nodejs.org
+>
+> **التشغيل — خطوة واحدة:**
+> - **Windows:** دوس دبل كليك على ملف **`run.bat`** وسيب الشاشتين السود مفتوحين، والموقع هيفتح لوحده.
+> - **Linux/Mac:** شغّل `./start.sh`
+>
+> **الروابط بعد التشغيل:** الموقع http://localhost:5173 — توثيق الـAPI http://localhost:5000/swagger
+>
+> **حسابات تجريبية جاهزة (أو بدّل من شريط الأدوار داخل الموقع):**
+> أدمن: `admin@bountyhub.local` / `Admin@123` — شركة: `company@bountyhub.local` / `User@123` — مطوّر: `ahmed@bountyhub.local` / `User@123`
+>
+> **أو بالدوكـر (SQL Server + API):** `docker compose up --build`
+>
+> ---
+>
+
 Full-stack ecosystem uniting a **Bounty Problem-Solving Hub** and a **Ready-Made Project Marketplace**.
 
 ## Tech Stack
