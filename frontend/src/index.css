@@ -1,0 +1,23 @@
+:root{--slate:#0f172a;--slate2:#1e293b;--emerald:#059669;--emerald2:#10b981;--bg:#f1f5f9;--card:#fff;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--slate)}
+header{background:linear-gradient(135deg,var(--slate),var(--slate2));color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h1{margin:0;font-size:22px} header p{margin:2px 0 0;color:#cbd5e1;font-size:13px}
+button{background:var(--emerald);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid #94a3b8;color:inherit}
+button.slate{background:var(--slate2)} button:disabled{opacity:.5}
+main{max-width:1150px;margin:0 auto;padding:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:#e2e8f0;color:var(--slate)} .tabs button.active{background:var(--emerald);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.card h3{margin:0 0 6px} .muted{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.escrow{background:#d1fae5;color:#065f46}.cat{background:#e0e7ff;color:#3730a3}.warn{background:#fef3c7;color:#92400e}
+.price{font-size:20px;font-weight:900;color:var(--emerald)}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--border);border-radius:10px;margin:4px 0 10px;background:#fff}
+.disclaimer{background:#fffbeb;border:1px solid #f59e0b;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:14px}
+.rolebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:13px} td,th{border-bottom:1px solid var(--border);padding:6px;text-align:start}
+.err{background:#fee2e2;color:#991b1b;padding:10px;border-radius:10px;margin-bottom:12px}
+.ok{background:#d1fae5;color:#065f46;padding:10px;border-radius:10px;margin-bottom:12px}

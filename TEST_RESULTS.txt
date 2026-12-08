@@ -1,0 +1,41 @@
+PASS admin login 
+PASS company login 
+PASS dev login 
+PASS sara login 
+PASS public problems = 6 funded got 6
+PASS escrow badge flag on all 
+PASS public projects = 6 approved only (PendingQC hidden) got 6
+PASS admin QC queue = 2 got 2
+PASS non-admin blocked from admin (403) got 403
+PASS submission created private 
+PASS creator sees submission creatorId=مستشفى الشفاء الرقمي
+PASS other solver sees NONE (privacy) got 0
+PASS admin approves PendingQC project 
+PASS approved project now public (7) 
+PASS standard order created {'id': 'd0170c68-89c5-41ed-8bc4-283ba289ac4c', 'buyerId': '920bed9d-8af0-41ed-ae41-47b43b8e2928', 'projectId': 'bd6df8f0-25d9-42ee-9a1f-1bbfca662d46', 'projectTitle': 'تطبيق إدارة مخزون ومبيعات POS', 
+PASS 15% fee math fee=420.0 net=2380.0
+PASS dispute opened 
+PASS admin resolves dispute for buyer 
+PASS exclusive order created {'id': '33a9060d-d30e-40fb-a3a9-26935cc12c79', 'buyerId': '920bed9d-8af0-41ed-ae41-47b43b8e2928', 'projectId': '133ce25a-8b88-4fa7-884c-32cced7ba4ba',
+PASS exclusive project hidden after sale 
+PASS problem created unfunded 
+PASS unfunded problem hidden from public 
+PASS escrow funding works {'id': 'a88b04c4-5c56-4a7a-a1ef-56921d30dfca', 'creatorId': '920bed9d-8af0-41ed-ae41-47b43b8e2928', 'creatorName': 'شركة النيل للتقنية', 'title': 'مشك
+PASS dev submits to funded problem 
+PASS winner selected, problem completed 
+PASS winner paid 85% (1700 of 2000) delta=1700.0
+PASS expired split executes {'problemId': '553c5234-815e-483e-862f-a3218af18bb0', 'status': 'ExpiredSplit', 'platformFee': 2250.0, 'paidPerSolver': 3187.5, 'solversPaid': 2, 'refundedToCreator': 6375.0}
+PASS split math: fee 2250, perSolver 3187.5, refund 6375 {'problemId': '553c5234-815e-483e-862f-a3218af18bb0', 'status': 'ExpiredSplit', 'platformFee': 2250.0, 'paidPerSolver': 3187.5, 'solversPaid': 2, 'refundedToCreator': 6375.0}
+PASS deposit via InstaPay 
+PASS withdraw via Vodafone Cash 
+PASS admin analytics {'totalGmv': 36075.0, 'escrowHeld': 56000.0, 'totalCommissions': 7170.0, 'usersCount': 5, 'problemsCount': 7, 'projectsCount': 8, 'ordersCount': 2, 'openDisputes': 0}
+PASS swagger UI 
+
+=== 32/32 PASSED ===
+
+--- Deterministic expired-split scenario ---
+PASS split-test problem auto-funded {'id': '01261583-a8ef-4969-ab92-e0d74b2ec9b4', 'creatorId': '920bed9d-8af0-41ed-ae41-47b43b8e2928', 'creatorName': 'شركة
+PASS shortlist A 
+PASS shortlist B 
+PASS split math exact: fee=1500 perSolver=2125 refund=4250 solvers=2 {'problemId': '01261583-a8ef-4969-ab92-e0d74b2ec9b4', 'status': 'ExpiredSplit', 'platformFee': 1500.0, 'paidPerSolver': 2125.0, 'solversPaid': 2, 'refundedToCreator': 4250.0}
+PASS analytics after fix {'totalGmv': 40325.0, 'escrowHeld': 56000.0, 'totalCommissions': 8670.0, 'usersCount': 5, 'problemsCount': 8, 'projectsCount': 8, 'ordersCount': 2, 'openDisputes': 0}
