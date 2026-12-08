@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>منصة المشكلات ومشاريع الطلاب — نسخة العرض</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#f1f5f9; --bg-soft:#e8eef4; --surface:#ffffff; --surface-2:#f8fafc;
+        --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#dbe3ec;
+        --brand:#059669; --brand-dark:#047857; --brand-soft:#d1fae5; --brand-ink:#065f46;
+        --navy:#0f2a43; --navy-2:#14334f; --gold:#d97706; --gold-soft:#fef3c7;
+        --danger:#dc2626; --danger-soft:#fee2e2; --info:#0369a1; --info-soft:#e0f2fe;
+        --shadow:0 10px 30px rgba(15,42,67,.08);
+        --radius:16px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0b1220; --bg-soft:#0e1626; --surface:#111c30; --surface-2:#0d1728;
+          --ink:#e2e8f0; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#24334d;
+          --brand:#10b981; --brand-dark:#34d399; --brand-soft:#064e3b; --brand-ink:#a7f3d0;
+          --navy:#0a1a2c; --navy-2:#0f2740; --gold:#f59e0b; --gold-soft:#451a03;
+          --danger:#f87171; --danger-soft:#450a0a; --info:#38bdf8; --info-soft:#082f49;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        line-height:1.65; -webkit-font-smoothing:antialiased;
+      }
+      a{ color:var(--brand-dark); }
+      button{ font-family:inherit; cursor:pointer; }
+      input, select, textarea{ font-family:inherit; font-size:1rem; color:var(--ink); }
+      .wrap{ max-width:1180px; margin:0 auto; padding:0 16px; }
+
+      /* ---------- Header ---------- */
+      header.topbar{
+        position:sticky; top:0; z-index:40;
+        background:var(--navy); color:#e2e8f0;
+        border-bottom:3px solid var(--brand);
+      }
+      .topbar-in{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 0; }
+      .brand{ display:flex; align-items:center; gap:10px; font-weight:900; font-size:1.12rem; color:#fff; }
+      .brand svg{ flex:none; }
+      .brand small{ display:block; font-weight:600; font-size:.72rem; color:#94c7b8; letter-spacing:0; }
+      .top-actions{ margin-inline-start:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .lang-btn{
+        background:transparent; color:#e2e8f0; border:1px solid #33506e; border-radius:999px;
+        padding:6px 14px; font-weight:700; font-size:.85rem; min-height:36px;
+      }
+      .lang-btn:hover{ border-color:var(--brand); color:#fff; }
+      .rolebar{
+        background:var(--navy-2); border-top:1px solid rgba(255,255,255,.06);
+      }
+      .rolebar-in{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 0; }
+      .rolebar .lbl{ font-size:.82rem; color:#9fb3c8; font-weight:700; }
+      .roles{ display:flex; gap:6px; flex-wrap:wrap; }
+      .role-chip{
+        border:1px solid #33506e; background:transparent; color:#cbd5e1; border-radius:999px;
+        padding:6px 14px; font-weight:700; font-size:.85rem; min-height:36px;
+        display:inline-flex; align-items:center; gap:7px;
+      }
+      .role-chip .dot{ width:8px; height:8px; border-radius:50%; background:#64748b; }
+      .role-chip.active{ background:var(--brand); border-color:var(--brand); color:#fff; }
+      .role-chip.active .dot{ background:#fff; }
+      .whoami{ margin-inline-start:auto; font-size:.85rem; color:#cbd5e1; }
+      .whoami b{ color:#fff; }
+
+      /* ---------- Hero ---------- */
+      .hero{
+        background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #0b3d2e 100%);
+        color:#e2e8f0; padding:34px 0 30px;
+      }
+      .hero h1{ margin:0 0 8px; font-size:clamp(1.5rem, 4.5vw, 2.3rem); font-weight:900; color:#fff; line-height:1.35; }
+      .hero h1 .hl{ color:#34d399; }
+      .hero p{ margin:0; max-width:720px; color:#b8c9da; font-size:1.02rem; }
+      .hero-stats{ display:flex; gap:26px; flex-wrap:wrap; margin-top:22px; }
+      .hstat b{ display:block; font-size:1.45rem; color:#fff; font-weight:900; }
+      .hstat span{ font-size:.82rem; color:#9fb3c8; font-weight:600; }
+      .howrow{ display:flex; gap:8px 22px; flex-wrap:wrap; margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,.12); font-size:.9rem; color:#cbd5e1; }
+      .howrow .step{ display:flex; align-items:center; gap:8px; }
+      .howrow .n{
+        width:24px; height:24px; border-radius:50%; background:var(--brand); color:#fff;
+        display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:.8rem; flex:none;
+      }
+
+      /* ---------- Tabs ---------- */
+      nav.tabs{ background:var(--surface); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30; }
+      .tabs-in{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+      .tabs-in::-webkit-scrollbar{ display:none; }
+      .tab-btn{
+        border:0; background:transparent; color:var(--ink-2); font-weight:800; font-size:.98rem;
+        padding:14px 16px; border-bottom:3px solid transparent; white-space:nowrap; min-height:48px;
+        display:inline-flex; align-items:center; gap:8px;
+      }
+      .tab-btn.active{ color:var(--brand-dark); border-bottom-color:var(--brand); }
+      .tab-btn .cnt{ background:var(--brand-soft); color:var(--brand-ink); border-radius:999px; padding:0 8px; font-size:.75rem; font-weight:800; }
+
+      /* ---------- Sections / cards ---------- */
+      main{ padding:26px 0 60px; }
+      .sec-head{ display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:6px; }
+      .sec-head h2{ margin:0; font-size:1.45rem; font-weight:900; }
+      .sec-head p{ margin:2px 0 0; color:var(--muted); font-size:.95rem; }
+      .sec-head .spacer{ flex:1; }
+      .toolbar{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:16px 0 20px; }
+      .toolbar input[type="search"], .toolbar select{
+        background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 12px; min-height:40px;
+      }
+      .toolbar input[type="search"]{ min-width:min(260px, 100%); flex:0 1 280px; }
+      .chip{
+        border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
+        border-radius:999px; padding:6px 14px; font-weight:700; font-size:.85rem; min-height:36px;
+      }
+      .chip.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+      @media (prefers-color-scheme: dark){ .chip.active{ background:var(--brand); border-color:var(--brand); } }
+
+      .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:16px; }
+      .card{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px; display:flex; flex-direction:column; gap:10px; box-shadow:var(--shadow);
+      }
+      .card h3{ margin:0; font-size:1.08rem; font-weight:800; line-height:1.5; }
+      .card p.desc{ margin:0; color:var(--muted); font-size:.92rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+      .meta-row{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+      .badge{
+        display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:2px 10px;
+        font-size:.75rem; font-weight:800; line-height:1.7;
+      }
+      .badge.cat{ background:var(--bg-soft); color:var(--ink-2); }
+      .badge.escrow{ background:var(--brand-soft); color:var(--brand-ink); }
+      .badge.gold{ background:var(--gold-soft); color:var(--gold); }
+      .badge.info{ background:var(--info-soft); color:var(--info); }
+      .badge.danger{ background:var(--danger-soft); color:var(--danger); }
+      .badge.plain{ background:var(--surface-2); color:var(--muted); border:1px solid var(--line); }
+      .byline{ font-size:.83rem; color:var(--muted); display:flex; align-items:center; gap:6px; }
+      .avatar{
+        width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; flex:none;
+        display:inline-flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800;
+      }
+      .card-foot{ margin-top:auto; padding-top:12px; border-top:1px dashed var(--line); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+      .bounty{ font-size:1.3rem; font-weight:900; color:var(--brand-dark); }
+      .bounty small{ font-size:.78rem; color:var(--muted); font-weight:700; }
+      .price-std{ font-weight:900; font-size:1.2rem; color:var(--ink); }
+      .price-ex{ font-size:.85rem; color:var(--muted); }
+      .price-ex b{ color:var(--gold); }
+      .btn{
+        border:0; border-radius:10px; padding:9px 18px; font-weight:800; font-size:.92rem; min-height:40px;
+        display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none;
+      }
+      .btn.primary{ background:var(--brand); color:#fff; }
+      .btn.primary:hover{ background:var(--brand-dark); }
+      .btn.navy{ background:var(--navy); color:#fff; }
+      .btn.ghost{ background:transparent; border:1px solid var(--line); color:var(--ink-2); }
+      .btn.ghost:hover{ border-color:var(--brand); color:var(--brand-dark); }
+      .btn.danger{ background:var(--danger); color:#fff; }
+      .btn:disabled{ opacity:.45; cursor:not-allowed; }
+      .btn.sm{ padding:6px 13px; min-height:36px; font-size:.85rem; }
+      .grow{ flex:1; }
+      .tech-line{ font-size:.83rem; color:var(--muted); }
+      .tech-line b{ color:var(--ink-2); }
+      .soldout{ text-align:center; font-weight:800; color:var(--danger); padding:6px 0; }
+
+      .notice{
+        background:var(--gold-soft); border:1px solid var(--gold); color:var(--ink);
+        border-radius:12px; padding:12px 16px; font-size:.9rem; display:flex; gap:10px; align-items:flex-start; margin-bottom:18px;
+      }
+      .notice svg{ flex:none; margin-top:3px; }
+      .empty{
+        background:var(--surface); border:1px dashed var(--line); border-radius:var(--radius);
+        padding:34px 20px; text-align:center; color:var(--muted);
+      }
+      .empty b{ display:block; color:var(--ink-2); font-size:1.05rem; margin-bottom:4px; }
+
+      /* ---------- Dashboard / wallet ---------- */
+      .dash-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-bottom:22px; }
+      .stat-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); }
+      .stat-card .k{ font-size:.85rem; color:var(--muted); font-weight:700; display:flex; align-items:center; gap:7px; }
+      .stat-card .v{ font-size:1.6rem; font-weight:900; margin-top:2px; }
+      .stat-card .v small{ font-size:.85rem; color:var(--muted); font-weight:700; }
+      .panel{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); margin-bottom:18px; }
+      .panel h3{ margin:0 0 4px; font-size:1.12rem; font-weight:900; }
+      .panel .sub{ color:var(--muted); font-size:.9rem; margin:0 0 14px; }
+      .subtabs{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+      .list-rows{ display:flex; flex-direction:column; }
+      .row-item{ display:flex; gap:12px; align-items:center; padding:12px 2px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+      .row-item:last-child{ border-bottom:0; }
+      .row-item .t{ font-weight:800; }
+      .row-item .s{ font-size:.83rem; color:var(--muted); }
+      .amt-pos{ color:var(--brand-dark); font-weight:900; }
+      .amt-neg{ color:var(--danger); font-weight:900; }
+      .pay-methods{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
+      .pay-m{
+        border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--surface-2);
+        display:flex; align-items:center; gap:10px; font-weight:800; font-size:.92rem;
+      }
+      .pay-m .pm-ic{ width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:.8rem; flex:none; }
+
+      /* ---------- Modal ---------- */
+      .modal-back{
+        position:fixed; inset:0; background:rgba(7,17,30,.62); z-index:60; display:none;
+        align-items:flex-end; justify-content:center; padding:0;
+      }
+      .modal-back.open{ display:flex; }
+      .modal{
+        background:var(--surface); color:var(--ink); width:100%; max-width:640px; max-height:92vh; overflow-y:auto;
+        border-radius:20px 20px 0 0; padding:24px 22px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (min-width:700px){
+        .modal-back{ align-items:center; padding:20px; }
+        .modal{ border-radius:20px; }
+      }
+      .modal h3{ margin:0 0 6px; font-size:1.3rem; font-weight:900; line-height:1.5; }
+      .modal .m-sub{ color:var(--muted); font-size:.92rem; margin:0 0 14px; }
+      .modal .close-x{
+        float:inline-end; border:0; background:var(--surface-2); border-radius:50%; width:38px; height:38px;
+        font-size:1.05rem; color:var(--ink-2); line-height:1;
+      }
+      [dir="rtl"] .close-x{ float:left; }
+      .field{ margin-bottom:14px; }
+      .field label{ display:block; font-weight:800; font-size:.9rem; margin-bottom:5px; }
+      .field input, .field select, .field textarea{
+        width:100%; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px;
+      }
+      .field textarea{ min-height:96px; resize:vertical; }
+      .field .hint{ font-size:.8rem; color:var(--muted); margin-top:4px; }
+      .radio-cards{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      @media (max-width:520px){ .radio-cards{ grid-template-columns:1fr; } }
+      .radio-card{ border:2px solid var(--line); border-radius:12px; padding:13px 14px; cursor:pointer; display:block; }
+      .radio-card input{ margin-inline-end:6px; }
+      .radio-card.sel{ border-color:var(--brand); background:var(--brand-soft); }
+      .radio-card .rc-t{ font-weight:900; }
+      .radio-card .rc-p{ font-size:1.15rem; font-weight:900; color:var(--brand-dark); }
+      .radio-card .rc-d{ font-size:.82rem; color:var(--muted); }
+      .lock-note{
+        display:flex; gap:9px; align-items:flex-start; background:var(--info-soft); color:var(--ink);
+        border-radius:10px; padding:10px 13px; font-size:.87rem; margin:12px 0;
+      }
+      .lock-note svg{ flex:none; margin-top:3px; }
+      .kv{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:.93rem; }
+      .kv:last-child{ border-bottom:0; }
+      .kv b{ font-weight:800; }
+      .kv span{ color:var(--muted); }
+
+      /* ---------- Toast ---------- */
+      #toast{
+        position:fixed; bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        inset-inline-start:50%; transform:translateX(50%) translateY(20px); opacity:0; pointer-events:none;
+        background:var(--navy); color:#fff; border-radius:12px; padding:12px 20px; font-weight:800; font-size:.93rem;
+        z-index:80; transition:all .25s ease; max-width:min(92vw, 520px); text-align:center; box-shadow:var(--shadow);
+      }
+      [dir="ltr"] #toast{ transform:translateX(-50%) translateY(20px); }
+      #toast.show{ opacity:1; transform:translateX(50%) translateY(0); }
+      [dir="ltr"] #toast.show{ transform:translateX(-50%) translateY(0); }
+
+      footer{ border-top:1px solid var(--line); background:var(--surface); padding:22px 0 30px; color:var(--muted); font-size:.88rem; }
+      footer .wrap{ display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+      .hidden{ display:none !important; }
+      @media (max-width:640px){
+        .tabs-in{ flex-wrap:wrap; overflow-x:visible; }
+        .tab-btn{ padding:12px 12px; font-size:.92rem; }
+      }
+      @media (max-width:560px){
+        .grid{ grid-template-columns:1fr; }
+        .whoami{ display:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#10b981" stroke-width="2"/><circle cx="12" cy="12" r="5.5" stroke="#e2e8f0" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="#10b981"/></svg>
+          <span><span data-i18n="brand">منصة المشكلات والمشاريع</span><small data-i18n="brandSub">مشكلات بمكافآت · مشاريع طلاب جاهزة</small></span>
+        </div>
+        <div class="top-actions">
+          <button class="lang-btn" id="langBtn" type="button">English</button>
+        </div>
+      </div>
+      <div class="rolebar">
+        <div class="wrap rolebar-in">
+          <span class="lbl" data-i18n="roleLabel">أنت تتصفح بصفتك:</span>
+          <div class="roles" id="roleChips"></div>
+          <span class="whoami" id="whoami"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap">
+        <h1 data-i18n-html="heroTitle">شركات تنشر <span class="hl">مشكلات حقيقية بمكافآت مالية</span>… وطلاب يبيعون مشاريعهم بدل ما تترمي</h1>
+        <p data-i18n="heroText">منصة واحدة تجمع الحاجتين: انشر مشكلة وادفع مكافأة مضمونة بالضمان (Escrow)، أو اشترِ مشروع طالب جاهز موثّق بفيديو وشرح كامل — بعمولة واضحة 15% فقط.</p>
+        <div class="hero-stats" id="heroStats"></div>
+        <div class="howrow" id="howRow"></div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <div class="wrap tabs-in" id="tabsBar"></div>
+    </nav>
+
+    <main class="wrap">
+      <section id="view-problems"></section>
+      <section id="view-market" class="hidden"></section>
+      <section id="view-dash" class="hidden"></section>
+      <section id="view-admin" class="hidden"></section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span data-i18n="footerNote">نسخة عرض تفاعلية — كل العمليات تتم داخل الصفحة لأغراض التجربة.</span>
+        <span class="grow"></span>
+        <span data-i18n="footerFee">عمولة المنصة 15% على كل مكافأة ومبيعة · الدفع: فودافون كاش، إنستاباي، بطاقة، PayPal</span>
+      </div>
+    </footer>
+
+    <div class="modal-back" id="modalBack">
+      <div class="modal" role="dialog" aria-modal="true" id="modalBox"></div>
+    </div>
+    <div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============================== i18n ============================== */
+var I18N = {
+  ar: {
+    brand:"منصة المشكلات والمشاريع", brandSub:"مشكلات بمكافآت · مشاريع طلاب جاهزة",
+    roleLabel:"أنت تتصفح بصفتك:",
+    roles:{ guest:"زائر", company:"شركة", solver:"طالب / مطوّر", admin:"أدمن" },
+    heroTitle:'شركات تنشر <span class="hl">مشكلات حقيقية بمكافآت مالية</span>… وطلاب يبيعون مشاريعهم بدل ما تترمي',
+    heroText:"منصة واحدة تجمع الحاجتين: انشر مشكلة وادفع مكافأة مضمونة بالضمان (Escrow)، أو اشترِ مشروع طالب جاهز موثّق بفيديو وشرح كامل — بعمولة واضحة 15% فقط.",
+    statEscrow:"إجمالي المكافآت المؤمّنة", statProblems:"مشكلة مفتوحة", statProjects:"مشروع معروض للبيع", statSolvers:"حلّال وطالب مشارك",
+    how:["الشركة تنشر المشكلة وتموّل المكافأة في الضمان","الحلّالون يقدّمون حلولًا خاصة لا يراها إلا صاحب المشكلة","صاحب المشكلة يختار الفائز فيتحوّل له 85% من المكافأة"],
+    tabProblems:"المشكلات والمكافآت", tabMarket:"سوق المشاريع", tabDash:"لوحتي ومحفظتي", tabAdmin:"لوحة الإدارة",
+    probTitle:"مشكلات مفتوحة بمكافآت", probSub:"كل مشكلة هنا ممولة ومؤمّنة — قدّم حلك بخصوصية تامة، ولا يراه إلا صاحب المشكلة.",
+    postProblem:"انشر مشكلة جديدة",
+    searchPh:"ابحث في العناوين…", allCats:"الكل",
+    cats:{ Software:"برمجيات", AI:"ذكاء اصطناعي", "UI/UX":"تصميم UI/UX", Engineering:"هندسة", Business:"أعمال", IoT:"إنترنت الأشياء", Web:"تطبيقات ويب", Mobile:"تطبيقات موبايل" },
+    escrowBadge:"التمويل مؤمّن (Escrow Verified)", deadline:"الموعد النهائي", solutions:"حل مقدّم",
+    viewProblem:"عرض المشكلة وتقديم حل", statusOpen:"مفتوحة", statusReviewing:"قيد المراجعة", statusCompleted:"اكتملت", statusExpired:"انتهت وقُسّمت",
+    byCompany:"نشرتها", daysLeft:"متبقٍّ",
+    submitTitle:"قدّم حلّك", pitchPh:"اشرح فكرة الحل وخطوات التنفيذ…", pitchLbl:"نبذة الحل (Pitch)", demoLbl:"رابط المستودع أو العرض التجريبي",
+    privateNote:"حلّك خاص تمامًا: لا يراه إلا صاحب المشكلة والأدمن. لن يظهر لأي حلّال آخر — حماية كاملة من سرقة الأفكار.",
+    sendSolution:"إرسال الحل", cancel:"إلغاء", close:"إغلاق",
+    needSolver:"لتقديم حل، بدّل دورك من الشريط العلوي إلى «طالب / مطوّر».",
+    needCompany:"لنشر مشكلة، بدّل دورك من الشريط العلوي إلى «شركة».",
+    needSeller:"لعرض مشروع للبيع، بدّل دورك من الشريط العلوي إلى «طالب / مطوّر».",
+    loginFirst:"سجّل بصفتك المناسبة من مبدّل الأدوار بالأعلى لتجربة هذه العملية.",
+    solutionsForProblem:"الحلول المقدّمة لهذه المشكلة", noSolutionsYet:"لا توجد حلول بعد — كن أول من يقدّم حلًا.",
+    solutionsHidden:"الحلول مخفية عنك: الخصوصية تمنع أي حلّال من رؤية حلول غيره.",
+    chooseWinner:"اختيار كفائز", winnerPicked:"تم اختيار الفائز", winnerTag:"الحل الفائز",
+    solStatus:{ Pending:"قيد الانتظار", Shortlisted:"في القائمة المختصرة", Winner:"فائز", Rejected:"مرفوض" },
+    shortlist:"قائمة مختصرة",
+    marketTitle:"مشاريع طلاب جاهزة للبيع", marketSub:"مشاريع تخرّج وأعمال طلابية مرّت بمراجعة الجودة: فيديو عرض + توثيق كامل قبل النشر.",
+    sellProject:"اعرض مشروعك للبيع",
+    disclaimer:"تنبيه النزاهة الأكاديمية: المشاريع المعروضة هنا تُباع لأغراض التعلّم والبحث وتسريع بناء منتجات تجارية (MVP) — وليست وسيلة للغش أو الانتحال الأكاديمي.",
+    stdLicense:"رخصة قياسية", exLicense:"رخصة حصرية",
+    stdDesc:"استخدام للتعلّم والمرجع وبناء MVP — يمكن بيعها لأكثر من مشترٍ.",
+    exDesc:"ملكية كاملة وحقوق فكرية — تُسحب من السوق فور شرائها.",
+    buyNow:"اشترِ الآن", buy:"شراء", soldExclusive:"بيعت حصريًا", salesWord:"عملية شراء",
+    sellerLbl:"البائع", techLbl:"التقنيات", docsYes:"توثيق كامل مرفق", videoYes:"فيديو عرض متوفر",
+    chooseLicense:"اختر نوع الرخصة", payMethod:"طريقة الدفع", confirmBuy:"تأكيد الشراء",
+    feeNote:"يشمل السعر عمولة المنصة 15% — يصل البائعَ الصافي تلقائيًا.",
+    payMethods:{ VodafoneCash:"فودافون كاش", InstaPay:"إنستاباي", Card:"بطاقة Visa / Mastercard", PayPal:"PayPal" },
+    dashTitle:"لوحتي ومحفظتي", walletBalance:"رصيد المحفظة", escrowHeld:"مبالغ في الضمان (Escrow)", totalEarned:"إجمالي الأرباح", totalSpent:"إجمالي المشتريات والمكافآت",
+    subMyProblems:"مشكلاتي المنشورة", subMySolutions:"حلولّي المقدّمة", subMyProjects:"مشاريعي المعروضة", subMyPurchases:"مشترياتي", subWallet:"المحفظة والمعاملات",
+    payTitle:"طرق الدفع والسحب المتاحة", recentTx:"أحدث المعاملات",
+    txTypes:{ EscrowLock:"حجز مكافأة في الضمان", BountyPayout:"صرف مكافأة فوز", ProjectSale:"شراء مشروع", CommissionFee:"عمولة المنصة 15%", SaleIncome:"دخل بيع مشروع", Refund:"استرداد" },
+    emptyMine:"لا يوجد شيء هنا بعد.", guestDash:"أنت تتصفح كزائر. بدّل دورك من الأعلى إلى شركة أو طالب / مطوّر لترى لوحتك ومحفظتك.",
+    adminTitle:"لوحة الإدارة", adminSub:"مراجعة جودة المشاريع، إدارة النزاعات، وإيرادات المنصة.",
+    gmv:"إجمالي حجم المبيعات (GMV)", escrowNow:"مبالغ محتجزة في الضمان الآن", commissions:"صافي عمولات المنصة (15%)", pendingQC:"مشاريع بانتظار المراجعة",
+    qcTitle:"قائمة مراجعة الجودة (QC)", qcSub:"لا يظهر أي مشروع في السوق قبل مراجعة فيديو العرض والتوثيق والموافقة عليه.",
+    approve:"اعتماد ونشر", reject:"رفض", checkVideo:"فيديو العرض موجود", checkDocs:"التوثيق مرفق", demoLink:"رابط فيديو العرض",
+    disputeTitle:"مركز النزاعات", disputeOpen:"نزاع مفتوح", resolveBuyer:"حسم لصالح المشتري (استرداد)", resolveSeller:"حسم لصالح البائع",
+    disputeReason:"سبب النزاع", resolvedTag:"تم الحسم",
+    postProbTitle:"انشر مشكلة جديدة بمكافأة", fTitle:"عنوان المشكلة", fDesc:"وصف المشكلة بالتفصيل", fCat:"التصنيف", fBounty:"قيمة المكافأة", fCurrency:"العملة", fDeadline:"الموعد النهائي",
+    escrowNote:"سيتم خصم المكافأة من محفظتك وحجزها في الضمان (Escrow) فور النشر — لا تُصرف إلا عند اختيار فائز، أو تُقسّم تلقائيًا عند انتهاء الموعد.",
+    publish:"نشر وحجز التمويل", insufficient:"رصيد محفظتك لا يكفي لحجز هذه المكافأة.",
+    sellTitle:"اعرض مشروعك للبيع", fTech:"التقنيات المستخدمة (افصل بفواصل)", fVideo:"رابط فيديو العرض (مطلوب)", fStdPrice:"سعر الرخصة القياسية", fExPrice:"سعر الرخصة الحصرية", fDocs:"أرفقت توثيقًا كاملًا للمشروع",
+    sellNote:"مشروعك سيدخل قائمة مراجعة الجودة أولًا، ولن يظهر في السوق إلا بعد اعتماد الأدمن لفيديو العرض والتوثيق.",
+    submitProject:"إرسال للمراجعة",
+    toastSolution:"تم إرسال حلّك بنجاح — لن يراه إلا صاحب المشكلة.",
+    toastProblem:"تم نشر المشكلة وحجز المكافأة في الضمان.",
+    toastBought:"تم الشراء بنجاح! المشروع متاح الآن في «مشترياتي» بلوحتك.",
+    toastProjectSent:"تم إرسال مشروعك لمراجعة الجودة — سيظهر في السوق بعد الاعتماد.",
+    toastApproved:"تم اعتماد المشروع ونشره في السوق.",
+    toastRejected:"تم رفض المشروع وإخراجه من قائمة المراجعة.",
+    toastWinner:"تم اختيار الفائز وصُرفت له المكافأة بعد خصم عمولة 15%.",
+    toastShortlist:"أُضيف الحل إلى القائمة المختصرة.",
+    toastDispute:"تم حسم النزاع وتحديث المحافظ.",
+    toastRoleGuest:"أنت الآن زائر — تصفّح بحرية، وبدّل الدور لتجربة العمليات.",
+    footerNote:"نسخة عرض تفاعلية — كل العمليات تتم داخل الصفحة لأغراض التجربة.",
+    footerFee:"عمولة المنصة 15% على كل مكافأة ومبيعة · الدفع: فودافون كاش، إنستاباي، بطاقة، PayPal",
+    youTag:"(أنت)", viewDetails:"التفاصيل", projectDetails:"تفاصيل المشروع",
+    whatsIncluded:"ماذا يشمل الشراء؟", incSource:"الكود المصدري الكامل", incDocs:"التوثيق والشرح", incVideo:"فيديو عرض وشرح التشغيل", incSupport:"دعم البائع للتشغيل الأول",
+    noResults:"لا توجد نتائج مطابقة لبحثك."
+  },
+  en: {
+    brand:"Problems & Student Projects Platform", brandSub:"Bounty problems · Ready student projects",
+    roleLabel:"You are browsing as:",
+    roles:{ guest:"Guest", company:"Company", solver:"Student / Developer", admin:"Admin" },
+    heroTitle:'Companies post <span class="hl">real problems with cash bounties</span>… and students sell their projects instead of shelving them',
+    heroText:"One platform for both: post a problem with an escrow-guaranteed bounty, or buy a documented student project with a demo video — with a clear flat 15% platform fee.",
+    statEscrow:"Total bounties secured", statProblems:"Open problems", statProjects:"Projects for sale", statSolvers:"Solvers & students",
+    how:["The company posts the problem and locks the bounty in escrow","Solvers submit private solutions only the problem owner can see","The owner picks a winner, who receives 85% of the bounty"],
+    tabProblems:"Problems & Bounties", tabMarket:"Project Marketplace", tabDash:"My Dashboard & Wallet", tabAdmin:"Admin Panel",
+    probTitle:"Open problems with bounties", probSub:"Every problem here is funded and escrow-secured — submit your solution in full privacy; only the problem owner can see it.",
+    postProblem:"Post a new problem",
+    searchPh:"Search titles…", allCats:"All",
+    cats:{ Software:"Software", AI:"AI", "UI/UX":"UI/UX Design", Engineering:"Engineering", Business:"Business", IoT:"IoT", Web:"Web Apps", Mobile:"Mobile Apps" },
+    escrowBadge:"Escrow Verified", deadline:"Deadline", solutions:"solutions",
+    viewProblem:"View & submit a solution", statusOpen:"Open", statusReviewing:"Reviewing", statusCompleted:"Completed", statusExpired:"Expired & split",
+    byCompany:"Posted by", daysLeft:"left",
+    submitTitle:"Submit your solution", pitchPh:"Explain your approach and implementation steps…", pitchLbl:"Solution pitch", demoLbl:"Repo or demo URL",
+    privateNote:"Your solution is fully private: only the problem owner and the admin can see it. No other solver ever will — full protection against idea theft.",
+    sendSolution:"Send solution", cancel:"Cancel", close:"Close",
+    needSolver:"To submit a solution, switch your role above to “Student / Developer”.",
+    needCompany:"To post a problem, switch your role above to “Company”.",
+    needSeller:"To list a project for sale, switch your role above to “Student / Developer”.",
+    loginFirst:"Switch to the right role from the switcher above to try this action.",
+    solutionsForProblem:"Solutions submitted to this problem", noSolutionsYet:"No solutions yet — be the first to submit one.",
+    solutionsHidden:"Solutions are hidden from you: privacy rules block solvers from seeing each other's work.",
+    chooseWinner:"Pick as winner", winnerPicked:"Winner selected", winnerTag:"Winning solution",
+    solStatus:{ Pending:"Pending", Shortlisted:"Shortlisted", Winner:"Winner", Rejected:"Rejected" },
+    shortlist:"Shortlist",
+    marketTitle:"Ready student projects for sale", marketSub:"Graduation and student projects that passed quality review: demo video + full documentation before listing.",
+    sellProject:"Sell your project",
+    disclaimer:"Academic integrity notice: projects listed here are sold for learning, research, and commercial MVP acceleration — not for academic plagiarism or cheating.",
+    stdLicense:"Standard license", exLicense:"Exclusive license",
+    stdDesc:"For learning, reference and MVP building — can be sold to multiple buyers.",
+    exDesc:"Full ownership and IP rights — removed from the market once purchased.",
+    buyNow:"Buy now", buy:"Buy", soldExclusive:"Sold exclusively", salesWord:"sales",
+    sellerLbl:"Seller", techLbl:"Tech stack", docsYes:"Full documentation included", videoYes:"Demo video available",
+    chooseLicense:"Choose a license", payMethod:"Payment method", confirmBuy:"Confirm purchase",
+    feeNote:"Price includes the 15% platform fee — the seller's net is credited automatically.",
+    payMethods:{ VodafoneCash:"Vodafone Cash", InstaPay:"InstaPay", Card:"Visa / Mastercard", PayPal:"PayPal" },
+    dashTitle:"My dashboard & wallet", walletBalance:"Wallet balance", escrowHeld:"Held in escrow", totalEarned:"Total earned", totalSpent:"Total spent",
+    subMyProblems:"My posted problems", subMySolutions:"My solutions", subMyProjects:"My listed projects", subWallet:"Wallet & transactions", subMyPurchases:"My purchases",
+    payTitle:"Available payment & payout methods", recentTx:"Recent transactions",
+    txTypes:{ EscrowLock:"Bounty locked in escrow", BountyPayout:"Bounty payout", ProjectSale:"Project purchase", CommissionFee:"Platform fee 15%", SaleIncome:"Project sale income", Refund:"Refund" },
+    emptyMine:"Nothing here yet.", guestDash:"You are browsing as a guest. Switch your role above to Company or Student / Developer to see your dashboard and wallet.",
+    adminTitle:"Admin panel", adminSub:"Project quality review, dispute resolution, and platform revenue.",
+    gmv:"Total GMV", escrowNow:"Currently held in escrow", commissions:"Net platform commissions (15%)", pendingQC:"Projects awaiting review",
+    qcTitle:"Quality control queue (QC)", qcSub:"No project reaches the marketplace before its demo video and documentation are reviewed and approved.",
+    approve:"Approve & publish", reject:"Reject", checkVideo:"Demo video present", checkDocs:"Documentation attached", demoLink:"Demo video link",
+    disputeTitle:"Dispute center", disputeOpen:"Open dispute", resolveBuyer:"Resolve for buyer (refund)", resolveSeller:"Resolve for seller",
+    disputeReason:"Reason", resolvedTag:"Resolved",
+    postProbTitle:"Post a new problem with a bounty", fTitle:"Problem title", fDesc:"Detailed description", fCat:"Category", fBounty:"Bounty amount", fCurrency:"Currency", fDeadline:"Deadline",
+    escrowNote:"The bounty will be deducted from your wallet and locked in escrow on publish — it is only released when you pick a winner, or auto-split when the deadline expires.",
+    publish:"Publish & lock escrow", insufficient:"Your wallet balance is not enough to lock this bounty.",
+    sellTitle:"List your project for sale", fTech:"Tech stack (comma separated)", fVideo:"Demo video URL (required)", fStdPrice:"Standard license price", fExPrice:"Exclusive license price", fDocs:"I included full project documentation",
+    sellNote:"Your project enters the QC queue first and only appears in the marketplace after an admin approves the demo video and documentation.",
+    submitProject:"Submit for review",
+    toastSolution:"Your solution was sent — only the problem owner can see it.",
+    toastProblem:"Problem published and bounty locked in escrow.",
+    toastBought:"Purchase complete! The project is now under “My purchases” in your dashboard.",
+    toastProjectSent:"Your project was sent to QC — it will appear in the marketplace once approved.",
+    toastApproved:"Project approved and published to the marketplace.",
+    toastRejected:"Project rejected and removed from the QC queue.",
+    toastWinner:"Winner selected and paid after the 15% platform fee.",
+    toastShortlist:"Solution added to the shortlist.",
+    toastDispute:"Dispute resolved and wallets updated.",
+    toastRoleGuest:"You are a guest now — browse freely, switch roles to try actions.",
+    footerNote:"Interactive demo — every action runs inside this page for trial purposes.",
+    footerFee:"15% platform fee on every bounty and sale · Payments: Vodafone Cash, InstaPay, Card, PayPal",
+    youTag:"(you)", viewDetails:"Details", projectDetails:"Project details",
+    whatsIncluded:"What's included?", incSource:"Full source code", incDocs:"Documentation & walkthrough", incVideo:"Demo video & setup guide", incSupport:"Seller support for first run",
+    noResults:"No results match your search."
+  }
+};
+
+/* ============================== Data ============================== */
+var USERS = {
+  guest:   { name:{ar:"زائر", en:"Guest"}, sub:{ar:"تصفح فقط", en:"Browsing only"} },
+  company: { name:{ar:"شركة النيل للتقنية", en:"Nile Tech Co."}, sub:{ar:"عميل — ناشر مشكلات", en:"Client — problem poster"}, balance:50000, escrow:0, earned:0, spent:0 },
+  solver:  { name:{ar:"أحمد سامي", en:"Ahmed Samy"}, sub:{ar:"طالب هندسة حاسبات — حلّال وبائع مشاريع", en:"CS student — solver & project seller"}, balance:3200, escrow:0, earned:1700, spent:0 },
+  admin:   { name:{ar:"إدارة المنصة", en:"Platform Admin"}, sub:{ar:"مراجعة الجودة والنزاعات", en:"QC & disputes"}, balance:0, escrow:0, earned:0, spent:0 }
+};
+
+var problems = [
+  { id:1, owner:"other", company:{ar:"شركة مدى للمدفوعات", en:"Mada Payments"}, title:{ar:"نظام حجز مواعيد للعيادات ينهار في أوقات الذروة", en:"Clinic booking system crashes at peak hours"}, desc:{ar:"نظام حجز مواعيد يخدم 40 عيادة، لكنه يتعطل كل صباح مع تزامن آلاف الطلبات. نحتاج تشخيصًا جذريًا وحلًا عمليًا: إعادة تصميم طبقة الحجز، التخزين المؤقت، وقوائم الانتظار، مع خطة اختبار ضغط تثبت التحسّن بالأرقام.", en:"A booking system serving 40 clinics crashes every morning under thousands of simultaneous requests. We need a root-cause diagnosis and a practical fix: redesigning the booking layer, caching, and queues, with a load-test plan that proves the improvement."}, cat:"Software", bounty:8000, cur:"EGP", deadline:"2026-12-24", status:"Open" },
+  { id:2, owner:"company", company:{ar:"شركة النيل للتقنية", en:"Nile Tech Co."}, title:{ar:"تصنيف تلقائي لشكاوى العملاء المكتوبة بالعربية", en:"Automatic classification of Arabic customer complaints"}, desc:{ar:"نستقبل 3,000 شكوى يوميًا بالعربية الفصحى والعامية. نحتاج نموذجًا يصنّف الشكوى (فوترة، تقني، شحن…) ويقدّر درجة الاستعجال بدقة لا تقل عن 90%، مع لوحة متابعة للفريق.", en:"We receive 3,000 complaints a day in Modern Standard and dialectal Arabic. We need a model that classifies each complaint (billing, technical, shipping…) and scores urgency at 90%+ accuracy, with a team dashboard."}, cat:"AI", bounty:12000, cur:"EGP", deadline:"2026-12-30", status:"Open" },
+  { id:3, owner:"other", company:{ar:"تطبيق وصّلني للتوصيل", en:"Wasalni Delivery App"}, title:{ar:"إعادة تصميم تجربة الدفع لرفع إتمام الطلبات", en:"Redesign the checkout experience to lift order completion"}, desc:{ar:"نسبة التخلي عن السلة عند خطوة الدفع 68%. نحتاج إعادة تصميم كاملة لتدفق الدفع (3 خطوات كحد أقصى)، مع نموذج تفاعلي قابل للاختبار وقياس أثره على نسخة تجريبية.", en:"Cart abandonment at checkout is 68%. We need a full redesign of the payment flow (max 3 steps), with a testable interactive prototype and a measured impact plan on a pilot release."}, cat:"UI/UX", bounty:5500, cur:"EGP", deadline:"2026-12-19", status:"Reviewing" },
+  { id:4, owner:"other", company:{ar:"مصانع الدلتا للأغذية", en:"Delta Food Factories"}, title:{ar:"تقليل استهلاك الطاقة في خط إنتاج بنسبة 15%", en:"Cut energy consumption on a production line by 15%"}, desc:{ar:"خط تعبئة يعمل 20 ساعة يوميًا وفواتير الطاقة ترتفع شهريًا. نحتاج دراسة هندسية بحساسات قياس وخطة صيانة وإعادة جدولة تشغيل تخفض الاستهلاك 15% دون المساس بالإنتاجية.", en:"A packaging line runs 20 hours a day with rising energy bills. We need an engineering study with metering sensors, a maintenance plan, and rescheduling that cuts consumption 15% without hurting throughput."}, cat:"Engineering", bounty:20000, cur:"EGP", deadline:"2027-01-10", status:"Open" },
+  { id:5, owner:"other", company:{ar:"منصة دروس أونلاين ناشئة", en:"Emerging Online Tutoring Startup"}, title:{ar:"نموذج تسعير اشتراكات يوازن بين النمو والربحية", en:"A subscription pricing model balancing growth and profitability"}, desc:{ar:"منصة دروس في مرحلة مبكرة بـ 4,000 مستخدم مجاني. نحتاج نموذج تسعير بثلاث باقات مدروس بالبيانات: تحليل حساسية للسعر، وتوقعات تحويل، وخطة تجارب A/B للتحقق.", en:"An early-stage tutoring platform with 4,000 free users. We need a data-backed three-tier pricing model: price sensitivity analysis, conversion forecasts, and an A/B testing plan."}, cat:"Business", bounty:900, cur:"USD", deadline:"2026-12-27", status:"Open" },
+  { id:6, owner:"other", company:{ar:"سلسلة صيدليات الشفاء", en:"AlShifa Pharmacies"}, title:{ar:"مزامنة مخزون بين فرعين مع إنترنت غير مستقر", en:"Inventory sync between two branches on unstable internet"}, desc:{ar:"فرعان يفقدان الاتصال ساعات يوميًا فتتضارب أرصدة المخزون. نحتاج حل مزامنة يعمل دون اتصال ويحل التعارضات تلقائيًا عند عودة الشبكة، دون فقدان أي حركة بيع.", en:"Two branches lose connectivity for hours daily, causing inventory conflicts. We need an offline-first sync solution that resolves conflicts automatically when the network returns, with zero lost sales records."}, cat:"Software", bounty:9500, cur:"EGP", deadline:"2027-01-05", status:"Open" }
+];
+
+var projects = [
+  { id:1, seller:"other", sellerName:{ar:"فريق جامعة القاهرة", en:"Cairo University Team"}, title:{ar:"نظام ري ذكي بإنترنت الأشياء", en:"Smart Irrigation IoT System"}, desc:{ar:"نظام ري آلي يقيس رطوبة التربة والطقس ويسقي عند الحاجة فقط، خفّض استهلاك المياه 40% في تجربة ميدانية على فدانين. لوحة تحكم عربية وتطبيق موبايل للتنبيهات.", en:"Automated irrigation that reads soil moisture and weather and waters only when needed; cut water use 40% in a two-acre field trial. Arabic dashboard and a mobile alerts app."}, cat:"IoT", tech:"ESP32, MQTT, React, Node.js", std:4500, ex:25000, status:"Approved", sales:14, docs:true, video:true },
+  { id:2, seller:"solver", sellerName:{ar:"أحمد سامي", en:"Ahmed Samy"}, title:{ar:"منصة متجر إلكتروني عربي متكاملة (SaaS)", en:"Arabic E-Commerce SaaS Platform"}, desc:{ar:"منصة متاجر متعددة البائعين بواجهة عربية RTL كاملة، دفع عند الاستلام وفودافون كاش، إدارة مخزون وفواتير، ولوحة تحليلات للمبيعات. جاهزة للإطلاق التجاري.", en:"Multi-vendor store platform with full Arabic RTL storefront, cash-on-delivery and Vodafone Cash payments, inventory, invoicing, and a sales analytics dashboard. Launch-ready."}, cat:"Web", tech:"ASP.NET Core, React, SQL Server", std:7000, ex:40000, status:"Approved", sales:9, docs:true, video:true },
+  { id:3, seller:"other", sellerName:{ar:"سارة محمود", en:"Sara Mahmoud"}, title:{ar:"مساعد طبي ذكي لفرز الأعراض", en:"AI Medical Symptom Triage Assistant"}, desc:{ar:"مساعد محادثة بالعربية يفرز الأعراض الأولية ويوجّه المريض للقسم المناسب مع تنبيهات الحالات الطارئة. مدرّب على بيانات طبية مجهولة المصدر ومراجَع من أطباء.", en:"An Arabic chat assistant that triages initial symptoms and routes patients to the right department, with emergency red-flag alerts. Trained on anonymized data and reviewed by physicians."}, cat:"AI", tech:"Python, FastAPI, React, PostgreSQL", std:9000, ex:55000, status:"Approved", sales:6, docs:true, video:true },
+  { id:4, seller:"other", sellerName:{ar:"خالد عمر", en:"Khaled Omar"}, title:{ar:"تطبيق حضور جامعي برمز QR", en:"University Attendance App with QR Codes"}, desc:{ar:"حضور وانصراف للمحاضرات بمسح QR متجدد كل 15 ثانية لمنع التلاعب، تقارير غياب فورية لأعضاء هيئة التدريس، ويعمل دون اتصال.", en:"Lecture attendance via QR codes that refresh every 15 seconds to prevent fraud, instant absence reports for staff, and full offline support."}, cat:"Mobile", tech:"Flutter, Firebase", std:2800, ex:15000, status:"Approved", sales:21, docs:true, video:true },
+  { id:5, seller:"other", sellerName:{ar:"منة الله أحمد", en:"Menna Ahmed"}, title:{ar:"نظام مخزون ونقاط بيع للمحلات الصغيرة", en:"Inventory & POS System for Small Shops"}, desc:{ar:"نقاط بيع سريعة بالباركود، تنبيهات نقص المخزون، تقارير أرباح يومية، ودعم طابعات الفواتير الحرارية. مصمم لأصحاب المحلات غير التقنيين.", en:"Fast barcode POS, low-stock alerts, daily profit reports, and thermal receipt printer support. Designed for non-technical shop owners."}, cat:"Software", tech:"C#, WPF, SQLite", std:5200, ex:30000, status:"Approved", sales:11, docs:true, video:true },
+  { id:6, seller:"other", sellerName:{ar:"يوسف وليد", en:"Youssef Walid"}, title:{ar:"تطبيق البحث عن مواقف سيارات ذكية", en:"Smart Parking Finder App"}, desc:{ar:"يعرض المواقف الشاغرة لحظيًا بحساسات وكاميرات، حجز ودفع داخل التطبيق، وخرائط داخلية للجراجات متعددة الطوابق في المولات.", en:"Shows free parking spots in real time via sensors and cameras, in-app booking and payment, and indoor maps for multi-level mall garages."}, cat:"Mobile", tech:"React Native, Node.js, MongoDB", std:3600, ex:20000, status:"Approved", sales:7, docs:true, video:true },
+  { id:7, seller:"other", sellerName:{ar:"نور الهدى سامح", en:"Nour Sameh"}, title:{ar:"روبوت محادثة لخدمة العملاء بالعربية", en:"Arabic Customer-Service Chatbot"}, desc:{ar:"روبوت يرد على استفسارات العملاء بالعربية الفصحى والعامية المصرية، متصل بقاعدة معرفة قابلة للتحديث، مع تحويل تلقائي لموظف بشري عند الحاجة.", en:"A chatbot answering customers in MSA and Egyptian dialect, connected to an updatable knowledge base, with automatic handoff to a human agent."}, cat:"AI", tech:"Python, Rasa, Docker", std:6000, ex:32000, status:"PendingQC", sales:0, docs:true, video:true },
+  { id:8, seller:"other", sellerName:{ar:"عمر فاروق", en:"Omar Farouk"}, title:{ar:"منصة حجز ملاعب رياضية", en:"Sports Courts Booking Platform"}, desc:{ar:"حجز ملاعب كرة وبادل بالساعة مع دفع إلكتروني، تقسيم تكلفة الحجز بين اللاعبين، وتقييمات للملاعب واللاعبين.", en:"Hourly booking for football and padel courts with online payment, cost splitting between players, and ratings for courts and players."}, cat:"Web", tech:"Vue.js, Laravel, MySQL", std:3900, ex:18000, status:"PendingQC", sales:0, docs:false, video:true }
+];
+
+var submissions = [
+  { id:1, problemId:2, solver:"solver", solverName:{ar:"أحمد سامي", en:"Ahmed Samy"}, pitch:{ar:"نموذج تصنيف هجين: طبقة قواعد للعامية + نموذج تعلم عميق مدرّب على 60 ألف شكوى مصنّفة، مع درجة استعجال مبنية على كلمات الخطر وتاريخ العميل. وصلت الدقة إلى 92% في اختبار أعمى.", en:"A hybrid classifier: a dialect rules layer plus a deep model trained on 60k labeled complaints, with urgency scoring from risk keywords and customer history. Reached 92% accuracy in a blind test."}, url:"github.com/demo/arabic-complaints", status:"Shortlisted" },
+  { id:2, problemId:2, solver:"other", solverName:{ar:"ليلى حسن", en:"Laila Hassan"}, pitch:{ar:"استخدام نموذج لغة عربي مضبوط بدقة (fine-tuned) مع واجهة مراجعة بشرية للحالات غير المؤكدة، وتقارير أسبوعية عن أنماط الشكاوى الجديدة.", en:"A fine-tuned Arabic language model with a human-review queue for uncertain cases, plus weekly reports on emerging complaint patterns."}, url:"demo.example.com/laila-triage", status:"Pending" },
+  { id:3, problemId:3, solver:"other", solverName:{ar:"كريم نبيل", en:"Karim Nabil"}, pitch:{ar:"تدفق دفع من خطوتين: بيانات محفوظة + دفع بضغطة واحدة، مع اختبار A/B على 20% من المستخدمين أظهر رفع إتمام الطلبات من 32% إلى 51%.", en:"A two-step checkout: saved details plus one-tap payment, A/B tested on 20% of users, lifting completion from 32% to 51%."}, url:"figma.com/demo/checkout-flow", status:"Shortlisted" }
+];
+
+var orders = [
+  { id:1, projectId:1, buyer:"other", buyerName:{ar:"شركة أجري تك", en:"AgriTech Co."}, license:"Standard", amount:4500, status:"Completed" },
+  { id:2, projectId:4, buyer:"company", buyerName:{ar:"شركة النيل للتقنية", en:"Nile Tech Co."}, license:"Standard", amount:2800, status:"Disputed", disputeReason:{ar:"رابط تحميل الكود لا يعمل وفيديو الشرح مختلف عن النسخة المرفوعة.", en:"The source download link is broken and the walkthrough video differs from the uploaded build."} }
+];
+
+var transactions = [
+  { id:1, user:"company", type:"EscrowLock", amount:-12000, method:"VodafoneCash", label:{ar:"حجز مكافأة: تصنيف شكاوى العملاء", en:"Bounty lock: complaint classification"}, date:"2026-12-06" },
+  { id:2, user:"solver", type:"BountyPayout", amount:1700, method:"InstaPay", label:{ar:"مكافأة فوز: أتمتة تقارير المخزون (بعد عمولة 15%)", en:"Bounty win: inventory report automation (after 15% fee)"}, date:"2026-12-04" },
+  { id:3, user:"solver", type:"ProjectSale", amount:-7000, method:"Card", label:{ar:"شراء مشروع: منصة متجر إلكتروني", en:"Placeholder"}, date:"2026-12-02", hidden:true },
+  { id:4, user:"company", type:"ProjectSale", amount:-2800, method:"Card", label:{ar:"شراء: تطبيق حضور جامعي برمز QR", en:"Purchase: QR attendance app"}, date:"2026-12-05" }
+];
+
+/* ============================== State ============================== */
+var state = {
+  lang:"ar", role:"guest", tab:"problems",
+  probCat:"all", probSearch:"", projCat:"all", projSearch:"",
+  dashSub:"wallet", nextId:100
+};
+var dashSubByRole = { company:"myproblems", solver:"mysolutions", admin:"wallet", guest:"wallet" };
+
+function t(k){ return I18N[state.lang][k]; }
+function L(obj){ return obj[state.lang] || obj.ar; }
+function fmt(n){ return n.toLocaleString(state.lang === "ar" ? "ar-EG" : "en-US"); }
+function money(n, cur){ return fmt(n) + " " + (cur === "USD" ? (state.lang==="ar" ? "دولار" : "USD") : (state.lang==="ar" ? "ج.م" : "EGP")); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function initials(name){ return name.split(" ").map(function(w){return w[0];}).slice(0,2).join(""); }
+function daysLeft(d){
+  var diff = Math.ceil((new Date(d+"T23:59:59") - new Date("2026-12-08T12:00:00")) / 86400000);
+  return diff;
+}
+
+/* SVG icons (stroke style) */
+function ic(name, size){
+  size = size || 15;
+  var paths = {
+    shield:'<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+    wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+    alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>',
+    check:'<path d="M4 12.5l5 5L20 6.5"/>',
+    x:'<path d="M5 5l14 14M19 5L5 19"/>',
+    video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+    doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    code:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
+    trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/>'
+  };
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||"")+'</svg>';
+}
+
+/* ============================== Chrome ============================== */
+function renderChrome(){
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+  document.getElementById("langBtn").textContent = state.lang === "ar" ? "English" : "العربية";
+
+  var chips = document.getElementById("roleChips");
+  chips.innerHTML = ["guest","company","solver","admin"].map(function(r){
+    return '<button type="button" class="role-chip'+(state.role===r?" active":"")+'" data-role="'+r+'"><span class="dot"></span>'+t("roles")[r]+'</button>';
+  }).join("");
+  chips.querySelectorAll("[data-role]").forEach(function(b){
+    b.addEventListener("click", function(){ setRole(b.getAttribute("data-role")); });
+  });
+  var u = USERS[state.role];
+  document.getElementById("whoami").innerHTML = "<b>"+esc(L(u.name))+"</b> · "+esc(L(u.sub));
+
+  var open = problems.filter(function(p){return p.status==="Open"||p.status==="Reviewing";});
+  var escrowTotal = problems.filter(function(p){return p.status==="Open"||p.status==="Reviewing";}).reduce(function(s,p){return s+(p.cur==="EGP"?p.bounty:0);},0);
+  var forSale = projects.filter(function(p){return p.status==="Approved";}).length;
+  document.getElementById("heroStats").innerHTML =
+    '<div class="hstat"><b>'+money(escrowTotal,"EGP")+'</b><span>'+t("statEscrow")+'</span></div>'+
+    '<div class="hstat"><b>'+fmt(open.length)+'</b><span>'+t("statProblems")+'</span></div>'+
+    '<div class="hstat"><b>'+fmt(forSale)+'</b><span>'+t("statProjects")+'</span></div>'+
+    '<div class="hstat"><b>+'+fmt(340)+'</b><span>'+t("statSolvers")+'</span></div>';
+  document.getElementById("howRow").innerHTML = t("how").map(function(s,i){
+    return '<span class="step"><span class="n">'+fmt(i+1)+'</span>'+esc(s)+'</span>';
+  }).join("");
+
+  var tabs = [
+    { id:"problems", label:t("tabProblems"), count:open.length },
+    { id:"market", label:t("tabMarket"), count:forSale },
+    { id:"dash", label:t("tabDash") }
+  ];
+  if (state.role === "admin") tabs.push({ id:"admin", label:t("tabAdmin"), count:projects.filter(function(p){return p.status==="PendingQC";}).length });
+  if (state.tab === "admin" && state.role !== "admin") state.tab = "problems";
+  document.getElementById("tabsBar").innerHTML = tabs.map(function(tb){
+    return '<button type="button" class="tab-btn'+(state.tab===tb.id?" active":"")+'" data-tab="'+tb.id+'">'+esc(tb.label)+(tb.count!=null?' <span class="cnt">'+fmt(tb.count)+'</span>':"")+'</button>';
+  }).join("");
+  document.querySelectorAll("#tabsBar [data-tab]").forEach(function(b){
+    b.addEventListener("click", function(){ state.tab = b.getAttribute("data-tab"); render(); });
+  });
+
+  ["problems","market","dash","admin"].forEach(function(v){
+    document.getElementById("view-"+v).classList.toggle("hidden", state.tab !== v);
+  });
+}
+
+function setRole(r){
+  state.role = r;
+  state.dashSub = dashSubByRole[r] || "wallet";
+  if (r !== "admin" && state.tab === "admin") state.tab = "problems";
+  if (r === "admin") state.tab = "admin";
+  render();
+  if (r === "guest") toast(t("toastRoleGuest"));
+}
+
+/* ============================== Problems view ============================== */
+function problemCard(p){
+  var subs = submissions.filter(function(s){return s.problemId===p.id;});
+  var dl = daysLeft(p.deadline);
+  var statusKey = { Open:"statusOpen", Reviewing:"statusReviewing", Completed:"statusCompleted", ExpiredSplit:"statusExpired" }[p.status];
+  return '<article class="card">'+
+    '<div class="meta-row"><span class="badge cat">'+esc(t("cats")[p.cat]||p.cat)+'</span>'+
+    '<span class="badge escrow">'+ic("shield",13)+' '+esc(t("escrowBadge"))+'</span>'+
+    (p.owner===state.role && state.role!=="guest" ? '<span class="badge gold">'+esc(t("youTag"))+'</span>' : "")+
+    '<span class="badge plain">'+esc(t(statusKey))+'</span></div>'+
+    '<h3>'+esc(L(p.title))+'</h3>'+
+    '<p class="desc">'+esc(L(p.desc))+'</p>'+
+    '<div class="byline"><span class="avatar">'+esc(initials(L(p.company)))+'</span>'+esc(t("byCompany"))+' '+esc(L(p.company))+'</div>'+
+    '<div class="card-foot"><div><span class="bounty">'+money(p.bounty,p.cur)+'</span><br><small style="color:var(--muted);font-weight:700">'+esc(t("deadline"))+': '+esc(p.deadline)+' · '+fmt(Math.max(dl,0))+' '+esc(t("daysLeft"))+'</small></div>'+
+    '<span class="grow"></span>'+
+    '<span class="badge info">'+fmt(subs.length)+' '+esc(t("solutions"))+'</span>'+
+    '<button type="button" class="btn primary sm" data-open-problem="'+p.id+'">'+esc(t("viewProblem"))+'</button></div>'+
+  '</article>';
+}
+
+function renderProblems(){
+  var cats = ["all","Software","AI","UI/UX","Engineering","Business"];
+  var list = problems.filter(function(p){
+    if (state.probCat !== "all" && p.cat !== state.probCat) return false;
+    if (state.probSearch && (L(p.title)+L(p.desc)).indexOf(state.probSearch) === -1) return false;
+    return true;
+  });
+  var html = '<div class="sec-head"><div><h2>'+esc(t("probTitle"))+'</h2><p>'+esc(t("probSub"))+'</p></div><span class="spacer"></span>'+
+    '<button type="button" class="btn navy" id="postProblemBtn">'+esc(t("postProblem"))+'</button></div>';
+  html += '<div class="toolbar"><input type="search" id="probSearch" placeholder="'+esc(t("searchPh"))+'" value="'+esc(state.probSearch)+'">'+
+    cats.map(function(c){ return '<button type="button" class="chip'+(state.probCat===c?" active":"")+'" data-pcat="'+c+'">'+esc(c==="all"?t("allCats"):t("cats")[c])+'</button>'; }).join("")+'</div>';
+  html += list.length ? '<div class="grid">'+list.map(problemCard).join("")+'</div>'
+    : '<div class="empty"><b>'+esc(t("noResults"))+'</b></div>';
+  var view = document.getElementById("view-problems");
+  view.innerHTML = html;
+  view.querySelector("#postProblemBtn").addEventListener("click", openPostProblem);
+  view.querySelector("#probSearch").addEventListener("input", function(e){ state.probSearch = e.target.value; var v=e.target.value, pos=e.target.selectionStart; renderProblems(); var inp=document.querySelector("#probSearch"); inp.focus(); inp.setSelectionRange(pos,pos); });
+  view.querySelectorAll("[data-pcat]").forEach(function(b){ b.addEventListener("click", function(){ state.probCat=b.getAttribute("data-pcat"); renderProblems(); }); });
+  view.querySelectorAll("[data-open-problem]").forEach(function(b){ b.addEventListener("click", function(){ openProblem(+b.getAttribute("data-open-problem")); }); });
+}
+
+/* ============================== Marketplace view ============================== */
+function projectCard(p){
+  var sold = p.status === "SoldExclusive";
+  return '<article class="card">'+
+    '<div class="meta-row"><span class="badge cat">'+esc(t("cats")[p.cat]||p.cat)+'</span>'+
+    '<span class="badge plain">'+ic("video",13)+' '+esc(t("videoYes"))+'</span>'+
+    '<span class="badge plain">'+ic("doc",13)+' '+esc(t("docsYes"))+'</span>'+
+    (p.seller===state.role && state.role!=="guest" ? '<span class="badge gold">'+esc(t("youTag"))+'</span>' : "")+'</div>'+
+    '<h3>'+esc(L(p.title))+'</h3>'+
+    '<p class="desc">'+esc(L(p.desc))+'</p>'+
+    '<div class="byline"><span class="avatar">'+esc(initials(L(p.sellerName)))+'</span>'+esc(t("sellerLbl"))+': '+esc(L(p.sellerName))+' · '+fmt(p.sales)+' '+esc(t("salesWord"))+'</div>'+
+    '<div class="tech-line">'+esc(t("techLbl"))+': <b>'+esc(p.tech)+'</b></div>'+
+    '<div class="card-foot">'+
+      (sold ? '<span class="soldout">'+esc(t("soldExclusive"))+'</span>'
+        : '<div><span class="price-std">'+money(p.std,"EGP")+'</span> <span style="color:var(--muted);font-size:.82rem;font-weight:700">'+esc(t("stdLicense"))+'</span><br><span class="price-ex">'+esc(t("exLicense"))+': <b>'+money(p.ex,"EGP")+'</b></span></div>'+
+          '<span class="grow"></span><button type="button" class="btn ghost sm" data-open-project="'+p.id+'">'+esc(t("viewDetails"))+'</button>'+
+          '<button type="button" class="btn primary sm" data-buy-project="'+p.id+'">'+esc(t("buyNow"))+'</button>')+
+    '</div></article>';
+}
+
+function renderMarket(){
+  var cats = ["all","Software","AI","IoT","Web","Mobile"];
+  var list = projects.filter(function(p){
+    if (p.status !== "Approved" && p.status !== "SoldExclusive") return false;
+    if (state.projCat !== "all" && p.cat !== state.projCat) return false;
+    if (state.projSearch && (L(p.title)+L(p.desc)).indexOf(state.projSearch) === -1) return false;
+    return true;
+  });
+  var html = '<div class="notice">'+ic("alert",18)+'<span>'+esc(t("disclaimer"))+'</span></div>';
+  html += '<div class="sec-head"><div><h2>'+esc(t("marketTitle"))+'</h2><p>'+esc(t("marketSub"))+'</p></div><span class="spacer"></span>'+
+    '<button type="button" class="btn navy" id="sellBtn">'+esc(t("sellProject"))+'</button></div>';
+  html += '<div class="toolbar"><input type="search" id="projSearch" placeholder="'+esc(t("searchPh"))+'" value="'+esc(state.projSearch)+'">'+
+    cats.map(function(c){ return '<button type="button" class="chip'+(state.projCat===c?" active":"")+'" data-jcat="'+c+'">'+esc(c==="all"?t("allCats"):t("cats")[c])+'</button>'; }).join("")+'</div>';
+  html += list.length ? '<div class="grid">'+list.map(projectCard).join("")+'</div>'
+    : '<div class="empty"><b>'+esc(t("noResults"))+'</b></div>';
+  var view = document.getElementById("view-market");
+  view.innerHTML = html;
+  view.querySelector("#sellBtn").addEventListener("click", openSellProject);
+  view.querySelector("#projSearch").addEventListener("input", function(e){ state.projSearch = e.target.value; var pos=e.target.selectionStart; renderMarket(); var inp=document.querySelector("#projSearch"); inp.focus(); inp.setSelectionRange(pos,pos); });
+  view.querySelectorAll("[data-jcat]").forEach(function(b){ b.addEventListener("click", function(){ state.projCat=b.getAttribute("data-jcat"); renderMarket(); }); });
+  view.querySelectorAll("[data-open-project]").forEach(function(b){ b.addEventListener("click", function(){ openProject(+b.getAttribute("data-open-project"), false); }); });
+  view.querySelectorAll("[data-buy-project]").forEach(function(b){ b.addEventListener("click", function(){ openProject(+b.getAttribute("data-buy-project"), true); }); });
+}
+
+/* ============================== Dashboard ============================== */
+function myTransactions(){
+  return transactions.filter(function(tx){ return tx.user === state.role && !tx.hidden; });
+}
+function statCard(k, v, suffix){
+  return '<div class="stat-card"><div class="k">'+k+'</div><div class="v">'+v+(suffix?' <small>'+suffix+'</small>':"")+'</div></div>';
+}
+function renderDash(){
+  var view = document.getElementById("view-dash");
+  if (state.role === "guest"){
+    view.innerHTML = '<div class="empty"><b>'+esc(t("dashTitle"))+'</b>'+esc(t("guestDash"))+'</div>';
+    return;
+  }
+  var u = USERS[state.role];
+  var escrowMine = problems.filter(function(p){ return p.owner===state.role && (p.status==="Open"||p.status==="Reviewing"); }).reduce(function(s,p){ return s+p.bounty; },0);
+  var html = '<div class="sec-head"><div><h2>'+esc(t("dashTitle"))+'</h2><p>'+esc(L(u.name))+' · '+esc(L(u.sub))+'</p></div></div>';
+  html += '<div class="dash-grid">'+
+    statCard(ic("wallet",15)+" "+t("walletBalance"), money(u.balance,"EGP"))+
+    statCard(ic("lock",15)+" "+t("escrowHeld"), money(escrowMine,"EGP"))+
+    statCard(ic("trophy",15)+" "+t("totalEarned"), money(u.earned,"EGP"))+
+    statCard(t("totalSpent"), money(u.spent,"EGP"))+
+  '</div>';
+
+  var subs = [{id:"wallet",label:t("subWallet")}];
+  if (state.role === "company") subs.push({id:"myproblems",label:t("subMyProblems")},{id:"mypurchases",label:t("subMyPurchases")});
+  if (state.role === "solver") subs.push({id:"mysolutions",label:t("subMySolutions")},{id:"myprojects",label:t("subMyProjects")},{id:"mypurchases",label:t("subMyPurchases")});
+  if (state.role === "admin") subs.push({id:"mypurchases",label:t("subMyPurchases")});
+  if (!subs.some(function(s){return s.id===state.dashSub;})) state.dashSub = "wallet";
+  html += '<div class="subtabs">'+subs.map(function(s){ return '<button type="button" class="chip'+(state.dashSub===s.id?" active":"")+'" data-dsub="'+s.id+'">'+esc(s.label)+'</button>'; }).join("")+'</div>';
+
+  html += '<div class="panel">';
+  if (state.dashSub === "wallet"){
+    html += '<h3>'+esc(t("payTitle"))+'</h3><p class="sub">'+esc(t("feeNote"))+'</p>';
+    html += '<div class="pay-methods">'+
+      pm("VF","#e60000",t("payMethods").VodafoneCash)+pm("IP","#7c3aed",t("payMethods").InstaPay)+pm("V/M","#1a1f71",t("payMethods").Card)+pm("PP","#003087",t("payMethods").PayPal)+
+    '</div>';
+    html += '<h3 style="margin-top:22px">'+esc(t("recentTx"))+'</h3><div class="list-rows">';
+    var txs = myTransactions();
+    html += txs.length ? txs.map(function(tx){
+      return '<div class="row-item"><div class="grow"><div class="t">'+esc(L(tx.label))+'</div><div class="s">'+esc(t("txTypes")[tx.type]||tx.type)+' · '+esc(t("payMethods")[tx.method]||tx.method)+' · '+esc(tx.date)+'</div></div><span class="'+(tx.amount>=0?"amt-pos":"amt-neg")+'">'+(tx.amount>=0?"+":"−")+' '+money(Math.abs(tx.amount),"EGP")+'</span></div>';
+    }).join("") : '<p class="sub">'+esc(t("emptyMine"))+'</p>';
+    html += '</div>';
+  }
+  if (state.dashSub === "myproblems"){
+    var mine = problems.filter(function(p){ return p.owner===state.role; });
+    html += '<h3>'+esc(t("subMyProblems"))+'</h3><div class="list-rows">';
+    html += mine.length ? mine.map(function(p){
+      var n = submissions.filter(function(s){return s.problemId===p.id;}).length;
+      return '<div class="row-item"><div class="grow"><div class="t">'+esc(L(p.title))+'</div><div class="s">'+money(p.bounty,p.cur)+' · '+fmt(n)+' '+esc(t("solutions"))+' · '+esc(t("deadline"))+': '+esc(p.deadline)+'</div></div><button type="button" class="btn ghost sm" data-open-problem="'+p.id+'">'+esc(t("viewDetails"))+'</button></div>';
+    }).join("") : '<p class="sub">'+esc(t("emptyMine"))+'</p>';
+    html += '</div>';
+  }
+  if (state.dashSub === "mysolutions"){
+    var mys = submissions.filter(function(s){ return s.solver===state.role; });
+    html += '<h3>'+esc(t("subMySolutions"))+'</h3><div class="list-rows">';
+    html += mys.length ? mys.map(function(s){
+      var p = problems.filter(function(x){return x.id===s.problemId;})[0];
+      return '<div class="row-item"><div class="grow"><div class="t">'+esc(p?L(p.title):"")+'</div><div class="s">'+esc(s.url)+'</div></div><span class="badge '+(s.status==="Winner"?"escrow":s.status==="Shortlisted"?"gold":"plain")+'">'+esc(t("solStatus")[s.status])+'</span></div>';
+    }).join("") : '<p class="sub">'+esc(t("emptyMine"))+'</p>';
+    html += '</div>';
+  }
+  if (state.dashSub === "myprojects"){
+    var myp = projects.filter(function(p){ return p.seller===state.role; });
+    html += '<h3>'+esc(t("subMyProjects"))+'</h3><div class="list-rows">';
+    html += myp.length ? myp.map(function(p){
+      return '<div class="row-item"><div class="grow"><div class="t">'+esc(L(p.title))+'</div><div class="s">'+money(p.std,"EGP")+' · '+fmt(p.sales)+' '+esc(t("salesWord"))+'</div></div><span class="badge '+(p.status==="Approved"?"escrow":p.status==="PendingQC"?"gold":"danger")+'">'+esc(p.status)+'</span></div>';
+    }).join("") : '<p class="sub">'+esc(t("emptyMine"))+'</p>';
+    html += '</div>';
+  }
+  if (state.dashSub === "mypurchases"){
+    var myo = orders.filter(function(o){ return o.buyer===state.role; });
+    html += '<h3>'+esc(t("subMyPurchases"))+'</h3><div class="list-rows">';
+    html += myo.length ? myo.map(function(o){
+      var p = projects.filter(function(x){return x.id===o.projectId;})[0];
+      return '<div class="row-item"><div class="grow"><div class="t">'+esc(p?L(p.title):"")+'</div><div class="s">'+esc(o.license==="Exclusive"?t("exLicense"):t("stdLicense"))+' · '+esc(o.status)+'</div></div><b>'+money(o.amount,"EGP")+'</b></div>';
+    }).join("") : '<p class="sub">'+esc(t("emptyMine"))+'</p>';
+    html += '</div>';
+  }
+  html += '</div>';
+  view.innerHTML = html;
+  view.querySelectorAll("[data-dsub]").forEach(function(b){ b.addEventListener("click", function(){ state.dashSub=b.getAttribute("data-dsub"); renderDash(); }); });
+  view.querySelectorAll("[data-open-problem]").forEach(function(b){ b.addEventListener("click", function(){ openProblem(+b.getAttribute("data-open-problem")); }); });
+}
+function pm(short, color, label){
+  return '<div class="pay-m"><span class="pm-ic" style="background:'+color+'">'+short+'</span>'+esc(label)+'</div>';
+}
+
+/* ============================== Admin ============================== */
+function renderAdmin(){
+  var view = document.getElementById("view-admin");
+  if (state.role !== "admin"){ view.innerHTML = ""; return; }
+  var gmv = orders.filter(function(o){return o.status!=="Refunded";}).reduce(function(s,o){return s+o.amount;},0) + 48600;
+  var escrowNow = problems.filter(function(p){return p.status==="Open"||p.status==="Reviewing";}).reduce(function(s,p){return s+(p.cur==="EGP"?p.bounty:0);},0);
+  var commissions = Math.round(gmv * 0.15);
+  var qc = projects.filter(function(p){return p.status==="PendingQC";});
+  var html = '<div class="sec-head"><div><h2>'+esc(t("adminTitle"))+'</h2><p>'+esc(t("adminSub"))+'</p></div></div>';
+  html += '<div class="dash-grid">'+
+    statCard(t("gmv"), money(gmv,"EGP"))+
+    statCard(ic("lock",15)+" "+t("escrowNow"), money(escrowNow,"EGP"))+
+    statCard(t("commissions"), money(commissions,"EGP"))+
+    statCard(t("pendingQC"), fmt(qc.length))+
+  '</div>';
+  html += '<div class="panel"><h3>'+esc(t("qcTitle"))+'</h3><p class="sub">'+esc(t("qcSub"))+'</p><div class="list-rows">';
+  html += qc.length ? qc.map(function(p){
+    return '<div class="row-item"><div class="grow"><div class="t">'+esc(L(p.title))+'</div>'+
+      '<div class="s">'+esc(t("sellerLbl"))+': '+esc(L(p.sellerName))+' · '+esc(p.tech)+'</div>'+
+      '<div class="s" style="margin-top:4px"><span class="badge '+(p.video?"escrow":"danger")+'">'+ic("video",12)+' '+esc(t("checkVideo"))+': '+(p.video?"✓":"✗")+'</span> '+
+      '<span class="badge '+(p.docs?"escrow":"danger")+'">'+ic("doc",12)+' '+esc(t("checkDocs"))+': '+(p.docs?"✓":"✗")+'</span> '+
+      '<span class="badge plain">'+money(p.std,"EGP")+' / '+money(p.ex,"EGP")+'</span></div></div>'+
+      '<button type="button" class="btn primary sm" data-approve="'+p.id+'">'+esc(t("approve"))+'</button>'+
+      '<button type="button" class="btn danger sm" data-reject="'+p.id+'">'+esc(t("reject"))+'</button></div>';
+  }).join("") : '<p class="sub">'+esc(t("emptyMine"))+'</p>';
+  html += '</div></div>';
+
+  var disputes = orders.filter(function(o){return o.status==="Disputed";});
+  html += '<div class="panel"><h3>'+esc(t("disputeTitle"))+'</h3><div class="list-rows">';
+  html += disputes.length ? disputes.map(function(o){
+    var p = projects.filter(function(x){return x.id===o.projectId;})[0];
+    return '<div class="row-item"><div class="grow"><div class="t">'+esc(p?L(p.title):"")+' — '+money(o.amount,"EGP")+'</div>'+
+      '<div class="s">'+esc(t("disputeReason"))+': '+esc(L(o.disputeReason||{ar:"",en:""}))+'</div></div>'+
+      '<span class="badge danger">'+esc(t("disputeOpen"))+'</span>'+
+      '<button type="button" class="btn primary sm" data-dispute-buyer="'+o.id+'">'+esc(t("resolveBuyer"))+'</button>'+
+      '<button type="button" class="btn ghost sm" data-dispute-seller="'+o.id+'">'+esc(t("resolveSeller"))+'</button></div>';
+  }).join("") : '<p class="sub">'+esc(t("emptyMine"))+'</p>';
+  html += '</div></div>';
+  view.innerHTML = html;
+  view.querySelectorAll("[data-approve]").forEach(function(b){ b.addEventListener("click", function(){
+    var p = projects.filter(function(x){return x.id===+b.getAttribute("data-approve");})[0];
+    p.status = "Approved"; render(); toast(t("toastApproved"));
+  });});
+  view.querySelectorAll("[data-reject]").forEach(function(b){ b.addEventListener("click", function(){
+    var p = projects.filter(function(x){return x.id===+b.getAttribute("data-reject");})[0];
+    p.status = "Rejected"; render(); toast(t("toastRejected"));
+  });});
+  view.querySelectorAll("[data-dispute-buyer]").forEach(function(b){ b.addEventListener("click", function(){
+    var o = orders.filter(function(x){return x.id===+b.getAttribute("data-dispute-buyer");})[0];
+    o.status = "Refunded";
+    if (USERS[o.buyer]) USERS[o.buyer].balance += o.amount;
+    render(); toast(t("toastDispute"));
+  });});
+  view.querySelectorAll("[data-dispute-seller]").forEach(function(b){ b.addEventListener("click", function(){
+    var o = orders.filter(function(x){return x.id===+b.getAttribute("data-dispute-seller");})[0];
+    o.status = "Completed"; render(); toast(t("toastDispute"));
+  });});
+}
+
+/* ============================== Modals ============================== */
+var modalBack = document.getElementById("modalBack");
+var modalBox = document.getElementById("modalBox");
+function openModal(html){
+  modalBox.innerHTML = '<button type="button" class="close-x" id="modalClose" aria-label="×">✕</button>' + html;
+  modalBack.classList.add("open");
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+}
+function closeModal(){ modalBack.classList.remove("open"); modalBox.innerHTML = ""; }
+modalBack.addEventListener("click", function(e){ if (e.target === modalBack) closeModal(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+
+function openProblem(id){
+  var p = problems.filter(function(x){return x.id===id;})[0];
+  if (!p) return;
+  var subs = submissions.filter(function(s){return s.problemId===id;});
+  var canSeeSubs = state.role === "admin" || (state.role !== "guest" && p.owner === state.role);
+  var html = '<div class="meta-row"><span class="badge cat">'+esc(t("cats")[p.cat]||p.cat)+'</span><span class="badge escrow">'+ic("shield",13)+' '+esc(t("escrowBadge"))+'</span></div>'+
+    '<h3>'+esc(L(p.title))+'</h3>'+
+    '<p class="m-sub">'+esc(t("byCompany"))+' '+esc(L(p.company))+' · '+esc(t("deadline"))+': '+esc(p.deadline)+'</p>'+
+    '<p>'+esc(L(p.desc))+'</p>'+
+    '<div class="kv"><span>'+esc(t("fBounty"))+'</span><b>'+money(p.bounty,p.cur)+'</b></div>'+
+    '<div class="kv"><span>'+esc(t("solutions"))+'</span><b>'+fmt(subs.length)+'</b></div>';
+
+  html += '<h3 style="font-size:1.05rem;margin-top:18px">'+esc(t("solutionsForProblem"))+'</h3>';
+  if (!canSeeSubs){
+    html += '<div class="lock-note">'+ic("lock",16)+'<span>'+esc(t("solutionsHidden"))+'</span></div>';
+  } else if (!subs.length){
+    html += '<p class="m-sub">'+esc(t("noSolutionsYet"))+'</p>';
+  } else {
+    html += subs.map(function(s){
+      var isWinner = s.status === "Winner";
+      return '<div class="row-item" style="align-items:flex-start"><span class="avatar">'+esc(initials(L(s.solverName)))+'</span><div class="grow">'+
+        '<div class="t">'+esc(L(s.solverName))+' '+(isWinner?'<span class="badge escrow">'+ic("trophy",12)+' '+esc(t("winnerTag"))+'</span>':'<span class="badge '+(s.status==="Shortlisted"?"gold":"plain")+'">'+esc(t("solStatus")[s.status])+'</span>')+'</div>'+
+        '<div class="s" style="color:var(--ink-2);font-size:.9rem">'+esc(L(s.pitch))+'</div>'+
+        '<div class="s">'+ic("code",12)+' '+esc(s.url)+'</div></div>'+
+        ((p.owner===state.role && p.status!=="Completed") ? '<span style="display:flex;gap:6px;flex-wrap:wrap">'+
+          (s.status!=="Shortlisted" && !isWinner ? '<button type="button" class="btn ghost sm" data-shortlist="'+s.id+'">'+esc(t("shortlist"))+'</button>' : "")+
+          (!isWinner ? '<button type="button" class="btn primary sm" data-winner="'+s.id+'">'+esc(t("chooseWinner"))+'</button>' : "")+'</span>' : "")+
+      '</div>';
+    }).join("");
+  }
+
+  if (p.status !== "Completed"){
+    html += '<div class="lock-note">'+ic("lock",16)+'<span>'+esc(t("privateNote"))+'</span></div>';
+    if (state.role === "solver"){
+      html += '<form id="solForm"><div class="field"><label for="pitch">'+esc(t("pitchLbl"))+'</label><textarea id="pitch" required placeholder="'+esc(t("pitchPh"))+'"></textarea></div>'+
+        '<div class="field"><label for="demoUrl">'+esc(t("demoLbl"))+'</label><input id="demoUrl" type="text" placeholder="github.com/you/solution" required></div>'+
+        '<button type="submit" class="btn primary" style="width:100%">'+esc(t("sendSolution"))+'</button></form>';
+    } else {
+      html += '<p class="m-sub">'+esc(t("needSolver"))+'</p>';
+    }
+  }
+  openModal(html);
+  modalBox.querySelectorAll("[data-shortlist]").forEach(function(b){ b.addEventListener("click", function(){
+    var s = submissions.filter(function(x){return x.id===+b.getAttribute("data-shortlist");})[0];
+    s.status = "Shortlisted"; p.status = "Reviewing"; openProblem(id); render(); toast(t("toastShortlist"));
+  });});
+  modalBox.querySelectorAll("[data-winner]").forEach(function(b){ b.addEventListener("click", function(){
+    var s = submissions.filter(function(x){return x.id===+b.getAttribute("data-winner");})[0];
+    subs.forEach(function(x){ if (x.status==="Winner") x.status="Rejected"; });
+    s.status = "Winner"; p.status = "Completed";
+    var net = Math.round(p.bounty * 0.85);
+    if (USERS[s.solver]){ USERS[s.solver].balance += (p.cur==="EGP"?net:0); USERS[s.solver].earned += (p.cur==="EGP"?net:0); }
+    if (USERS[p.owner]) USERS[p.owner].spent += (p.cur==="EGP"?p.bounty:0);
+    transactions.unshift({ id:state.nextId++, user:s.solver, type:"BountyPayout", amount:(p.cur==="EGP"?net:0), method:"InstaPay", label:{ar:"مكافأة فوز: "+p.title.ar, en:"Bounty win: "+p.title.en}, date:"2026-12-08" });
+    closeModal(); render(); toast(t("toastWinner"));
+  });});
+  var form = document.getElementById("solForm");
+  if (form) form.addEventListener("submit", function(e){
+    e.preventDefault();
+    submissions.push({ id:state.nextId++, problemId:id, solver:state.role, solverName:USERS.solver.name, pitch:{ar:document.getElementById("pitch").value, en:document.getElementById("pitch").value}, url:document.getElementById("demoUrl").value, status:"Pending" });
+    closeModal(); render(); toast(t("toastSolution"));
+  });
+}
+
+function openPostProblem(){
+  if (state.role !== "company"){ toast(t("needCompany")); return; }
+  var catOpts = ["Software","AI","UI/UX","Engineering","Business"].map(function(c){ return '<option value="'+c+'">'+esc(t("cats")[c])+'</option>'; }).join("");
+  openModal('<h3>'+esc(t("postProbTitle"))+'</h3><p class="m-sub">'+esc(t("escrowNote"))+'</p>'+
+    '<form id="postForm">'+
+    '<div class="field"><label for="npTitle">'+esc(t("fTitle"))+'</label><input id="npTitle" required></div>'+
+    '<div class="field"><label for="npDesc">'+esc(t("fDesc"))+'</label><textarea id="npDesc" required></textarea></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
+    '<div class="field"><label for="npCat">'+esc(t("fCat"))+'</label><select id="npCat">'+catOpts+'</select></div>'+
+    '<div class="field"><label for="npCur">'+esc(t("fCurrency"))+'</label><select id="npCur"><option value="EGP">EGP</option><option value="USD">USD</option></select></div>'+
+    '<div class="field"><label for="npBounty">'+esc(t("fBounty"))+'</label><input id="npBounty" type="number" min="100" step="50" value="3000" required></div>'+
+    '<div class="field"><label for="npDeadline">'+esc(t("fDeadline"))+'</label><input id="npDeadline" type="date" value="2027-01-15" required></div></div>'+
+    '<p class="m-sub" id="npErr" style="color:var(--danger);font-weight:700"></p>'+
+    '<button type="submit" class="btn primary" style="width:100%">'+ic("shield",16)+' '+esc(t("publish"))+'</button></form>');
+  document.getElementById("postForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var bounty = +document.getElementById("npBounty").value;
+    var cur = document.getElementById("npCur").value;
+    if (cur === "EGP" && bounty > USERS.company.balance){
+      document.getElementById("npErr").textContent = t("insufficient") + " (" + money(USERS.company.balance,"EGP") + ")";
+      return;
+    }
+    if (cur === "EGP"){ USERS.company.balance -= bounty; USERS.company.spent += bounty; }
+    var title = document.getElementById("npTitle").value, desc = document.getElementById("npDesc").value;
+    problems.unshift({ id:state.nextId++, owner:"company", company:USERS.company.name, title:{ar:title,en:title}, desc:{ar:desc,en:desc}, cat:document.getElementById("npCat").value, bounty:bounty, cur:cur, deadline:document.getElementById("npDeadline").value, status:"Open" });
+    transactions.unshift({ id:state.nextId++, user:"company", type:"EscrowLock", amount:-bounty, method:"VodafoneCash", label:{ar:"حجز مكافأة: "+title, en:"Bounty lock: "+title}, date:"2026-12-08" });
+    closeModal(); state.tab = "problems"; render(); toast(t("toastProblem"));
+  });
+}
+
+function openProject(id, buyMode){
+  var p = projects.filter(function(x){return x.id===id;})[0];
+  if (!p) return;
+  var html = '<div class="meta-row"><span class="badge cat">'+esc(t("cats")[p.cat]||p.cat)+'</span><span class="badge plain">'+fmt(p.sales)+' '+esc(t("salesWord"))+'</span></div>'+
+    '<h3>'+esc(L(p.title))+'</h3>'+
+    '<p class="m-sub">'+esc(t("sellerLbl"))+': '+esc(L(p.sellerName))+' · '+esc(t("techLbl"))+': '+esc(p.tech)+'</p>'+
+    '<p>'+esc(L(p.desc))+'</p>'+
+    '<div class="kv"><span>'+ic("code",14)+' '+esc(t("incSource"))+'</span><b>✓</b></div>'+
+    '<div class="kv"><span>'+ic("doc",14)+' '+esc(t("incDocs"))+'</span><b>✓</b></div>'+
+    '<div class="kv"><span>'+ic("video",14)+' '+esc(t("incVideo"))+'</span><b>✓</b></div>'+
+    '<div class="kv"><span>'+esc(t("incSupport"))+'</span><b>✓</b></div>'+
+    '<div class="notice" style="margin-top:14px">'+ic("alert",18)+'<span>'+esc(t("disclaimer"))+'</span></div>';
+  if (p.status !== "SoldExclusive"){
+    html += '<form id="buyForm"><div class="field"><label>'+esc(t("chooseLicense"))+'</label><div class="radio-cards">'+
+      '<label class="radio-card sel" id="rcStd"><span class="rc-t"><input type="radio" name="lic" value="Standard" checked>'+esc(t("stdLicense"))+'</span><div class="rc-p">'+money(p.std,"EGP")+'</div><div class="rc-d">'+esc(t("stdDesc"))+'</div></label>'+
+      '<label class="radio-card" id="rcEx"><span class="rc-t"><input type="radio" name="lic" value="Exclusive">'+esc(t("exLicense"))+'</span><div class="rc-p">'+money(p.ex,"EGP")+'</div><div class="rc-d">'+esc(t("exDesc"))+'</div></label>'+
+      '</div></div>'+
+      '<div class="field"><label for="payM">'+esc(t("payMethod"))+'</label><select id="payM">'+
+      Object.keys(t("payMethods")).map(function(k){ return '<option value="'+k+'">'+esc(t("payMethods")[k])+'</option>'; }).join("")+'</select>'+
+      '<div class="hint">'+esc(t("feeNote"))+'</div></div>'+
+      '<p class="m-sub" id="buyErr" style="color:var(--danger);font-weight:700"></p>'+
+      '<button type="submit" class="btn primary" style="width:100%">'+esc(t("confirmBuy"))+'</button></form>';
+  } else {
+    html += '<p class="soldout">'+esc(t("soldExclusive"))+'</p>';
+  }
+  openModal(html);
+  var rcStd = document.getElementById("rcStd"), rcEx = document.getElementById("rcEx");
+  function syncCards(){
+    var v = modalBox.querySelector('input[name="lic"]:checked').value;
+    rcStd.classList.toggle("sel", v==="Standard"); rcEx.classList.toggle("sel", v==="Exclusive");
+  }
+  if (rcStd){ rcStd.addEventListener("click", syncCards); rcEx.addEventListener("click", syncCards); }
+  var form = document.getElementById("buyForm");
+  if (form) form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (state.role === "guest"){ document.getElementById("buyErr").textContent = t("loginFirst"); return; }
+    var lic = modalBox.querySelector('input[name="lic"]:checked').value;
+    var price = lic === "Exclusive" ? p.ex : p.std;
+    var buyer = USERS[state.role];
+    if (buyer.balance < price){ document.getElementById("buyErr").textContent = t("insufficient"); return; }
+    buyer.balance -= price; buyer.spent += price;
+    p.sales += 1;
+    if (lic === "Exclusive") p.status = "SoldExclusive";
+    orders.unshift({ id:state.nextId++, projectId:p.id, buyer:state.role, license:lic, amount:price, status:"Completed" });
+    transactions.unshift({ id:state.nextId++, user:state.role, type:"ProjectSale", amount:-price, method:document.getElementById("payM").value, label:{ar:"شراء مشروع: "+p.title.ar, en:"Project purchase: "+p.title.en}, date:"2026-12-08" });
+    if (USERS[p.seller]){ var net = Math.round(price*0.85); USERS[p.seller].balance += net; USERS[p.seller].earned += net; }
+    closeModal(); render(); toast(t("toastBought"));
+  });
+}
+
+function openSellProject(){
+  if (state.role !== "solver"){ toast(t("needSeller")); return; }
+  var catOpts = ["Software","AI","IoT","Web","Mobile"].map(function(c){ return '<option value="'+c+'">'+esc(t("cats")[c])+'</option>'; }).join("");
+  openModal('<h3>'+esc(t("sellTitle"))+'</h3><p class="m-sub">'+esc(t("sellNote"))+'</p>'+
+    '<form id="sellForm">'+
+    '<div class="field"><label for="spTitle">'+esc(t("fTitle"))+'</label><input id="spTitle" required></div>'+
+    '<div class="field"><label for="spDesc">'+esc(t("fDesc"))+'</label><textarea id="spDesc" required></textarea></div>'+
+    '<div class="field"><label for="spTech">'+esc(t("fTech"))+'</label><input id="spTech" required placeholder="React, Node.js, MongoDB"></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
+    '<div class="field"><label for="spCat">'+esc(t("fCat"))+'</label><select id="spCat">'+catOpts+'</select></div>'+
+    '<div class="field"><label for="spVideo">'+esc(t("fVideo"))+'</label><input id="spVideo" type="text" placeholder="youtube.com/watch?v=…" required></div>'+
+    '<div class="field"><label for="spStd">'+esc(t("fStdPrice"))+'</label><input id="spStd" type="number" min="100" step="50" value="3000" required></div>'+
+    '<div class="field"><label for="spEx">'+esc(t("fExPrice"))+'</label><input id="spEx" type="number" min="500" step="100" value="18000" required></div></div>'+
+    '<div class="field"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="spDocs" checked style="width:20px;height:20px"> '+esc(t("fDocs"))+'</label></div>'+
+    '<button type="submit" class="btn primary" style="width:100%">'+esc(t("submitProject"))+'</button></form>');
+  document.getElementById("sellForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var title = document.getElementById("spTitle").value, desc = document.getElementById("spDesc").value;
+    projects.push({ id:state.nextId++, seller:"solver", sellerName:USERS.solver.name, title:{ar:title,en:title}, desc:{ar:desc,en:desc}, cat:document.getElementById("spCat").value, tech:document.getElementById("spTech").value, std:+document.getElementById("spStd").value, ex:+document.getElementById("spEx").value, status:"PendingQC", sales:0, docs:document.getElementById("spDocs").checked, video:true });
+    closeModal(); render(); toast(t("toastProjectSent"));
+  });
+}
+
+/* ============================== Toast & render ============================== */
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3400);
+}
+document.getElementById("langBtn").addEventListener("click", function(){
+  state.lang = state.lang === "ar" ? "en" : "ar";
+  render();
+});
+function render(){
+  renderChrome();
+  renderProblems();
+  renderMarket();
+  renderDash();
+  renderAdmin();
+}
+render();
+</script>
+  </body>
+</html>
